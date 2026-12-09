@@ -157,9 +157,9 @@ img.fig{display:block;max-width:100%;height:auto;margin:1.2rem auto;background:#
 .foot{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--linea);font-family:var(--sans);font-size:13.5px;color:var(--tinta2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 /* ---------- vistas ---------- */
-body[data-view="teoria"] main section > :not(h1,h2,h3,h4,section,.box.defin,.box.prop,.box.teo,.donebtn,.calc),
+body[data-view="teoria"] main section > :not(h1,h2,h3,h4,section,.box.defin,.box.prop,.box.teo,.donebtn,.calc,.descargas),
 body[data-view="teoria"] main section > details.demo{display:none}
-body[data-view="practica"] main section > :not(h1,h2,h3,h4,section,.box.ejemplo,.box.ejercicios,.donebtn,.calc){display:none}
+body[data-view="practica"] main section > :not(h1,h2,h3,h4,section,.box.ejemplo,.box.ejercicios,.donebtn,.calc,.descargas){display:none}
 body[data-view="teoria"] .overview,body[data-view="practica"] .overview{display:block}
 
 /* ---------- responsive ---------- */
@@ -265,3 +265,11 @@ table.mat td{border:0;padding:.1rem .55rem;text-align:right}
 .calcout p{margin:.2rem 0}
 .calcfin{font-size:1.25rem}
 .calcnota{font-size:14px;color:var(--tinta2)}
+
+/* ---------- notebooks ---------- */
+.nblist{list-style:none;padding:0;margin:.4rem 0}
+.nblist li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid var(--linea)}
+.nblist li:last-child{border-bottom:0}
+.nbinfo{flex:1 1 16rem}
+.nbsize{font-family:var(--sans);font-size:13px;color:var(--tinta2);white-space:nowrap}
+.nblist .ejbtn{text-decoration:none;white-space:nowrap}

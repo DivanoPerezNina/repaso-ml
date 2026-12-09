@@ -15,6 +15,7 @@ assets/js/search.js     buscador (Ctrl+F, Ctrl+K o /)
 assets/js/practica.js   ejercicios aleatorios para resolver a mano
 assets/js/notas.js      calculadora de nota final según el sílabo
 assets/fig/*.svg        figuras
+assets/notebooks/       labs resueltos para descargar
 ```
 
 ## Ver en local
