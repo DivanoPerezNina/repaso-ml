@@ -19,6 +19,7 @@ assets/js/search.js     buscador (Ctrl+F, Ctrl+K o /)
 assets/js/practica.js   ejercicios aleatorios para resolver a mano
 assets/js/notas.js      calculadora de nota final según el sílabo
 assets/js/pomodoro.js   timer pomodoro compartido entre páginas
+assets/js/chat.js       chat público (ntfy.sh) que siempre envía "sion"
 assets/fig/*.svg        figuras
 assets/notebooks/       labs resueltos para descargar
 ```
