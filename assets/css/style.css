@@ -157,9 +157,9 @@ img.fig{display:block;max-width:100%;height:auto;margin:1.2rem auto;background:#
 .foot{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--linea);font-family:var(--sans);font-size:13.5px;color:var(--tinta2);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 /* ---------- vistas ---------- */
-body[data-view="teoria"] main section > :not(h1,h2,h3,h4,section,.box.defin,.box.prop,.box.teo,.donebtn),
+body[data-view="teoria"] main section > :not(h1,h2,h3,h4,section,.box.defin,.box.prop,.box.teo,.donebtn,.calc),
 body[data-view="teoria"] main section > details.demo{display:none}
-body[data-view="practica"] main section > :not(h1,h2,h3,h4,section,.box.ejemplo,.box.ejercicios,.donebtn){display:none}
+body[data-view="practica"] main section > :not(h1,h2,h3,h4,section,.box.ejemplo,.box.ejercicios,.donebtn,.calc){display:none}
 body[data-view="teoria"] .overview,body[data-view="practica"] .overview{display:block}
 
 /* ---------- responsive ---------- */
@@ -237,3 +237,31 @@ body.noscroll{overflow:hidden}
 @media (max-width:720px){.searchbtn .sbkbd{display:none}.searchbtn{padding:0;width:36px;justify-content:center;margin-right:0}.searchwrap{padding:0}.searchdlg{max-height:100vh;height:100%;border-radius:0}.sfootr,.sfoot span:not(.sfootr){display:none}.sfoot{display:none}}
 @media print{.searchbtn,.searchwrap{display:none!important}}
 
+
+/* ---------- práctica a mano ---------- */
+.ejacc{margin:.6rem 0 .2rem}
+.ejbtn{font-family:var(--sans);font-size:14px;font-weight:600;padding:.35rem .9rem;border-radius:999px;border:1.5px solid var(--cielo);background:var(--hoja);color:var(--cielo);cursor:pointer}
+.ejbtn:hover{background:var(--cielo-bg)}
+.ejsol{margin-top:.2rem;overflow-x:auto}
+.ejq ol{padding-left:1.4rem;margin:.4rem 0}
+table.mat{display:inline-table;margin:.3rem .4rem;width:auto;border-left:2px solid var(--tinta2);border-right:2px solid var(--tinta2);border-top:0;border-bottom:0;border-radius:4px;vertical-align:middle;font-variant-numeric:tabular-nums}
+table.mat td{border:0;padding:.1rem .55rem;text-align:right}
+.mats{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .3rem}
+.nowrap{white-space:nowrap}
+.ejsol table,.ejq table{font-variant-numeric:tabular-nums}
+
+/* ---------- calculadora de notas ---------- */
+.calc fieldset{border:1px solid var(--linea);border-radius:8px;margin:.8rem 0;padding:.4rem .8rem .8rem}
+.calc legend{font-family:var(--sans);font-size:14px;font-weight:650;color:var(--pizarra);padding:0 .3rem}
+.calcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:.6rem}
+.calcgrid.labs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.calcgrid label{display:flex;flex-direction:column;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--tinta2);gap:.2rem}
+.calcgrid input{font:inherit;font-size:16px;font-weight:400;color:var(--tinta);background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:.4rem .55rem;width:100%;font-variant-numeric:tabular-nums}
+.calcgrid input:focus{border-color:var(--cobalto);outline:none;box-shadow:0 0 0 3px var(--cobalto-bg)}
+.calcgrid input.bad{border-color:#C0392B}
+.calcgrid label.drop input{text-decoration:line-through;color:var(--tinta2);background:var(--cuadro)}
+.calcgrid label.drop::after{content:"eliminada";font-weight:500;font-size:12px;color:var(--tinta2)}
+.calcout{margin-top:.8rem;padding:.6rem .9rem;border-radius:8px;background:var(--pizarra-bg);font-family:var(--sans);font-size:15px}
+.calcout p{margin:.2rem 0}
+.calcfin{font-size:1.25rem}
+.calcnota{font-size:14px;color:var(--tinta2)}

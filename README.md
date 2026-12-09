@@ -12,6 +12,8 @@ assets/css/style.css    todos los estilos
 assets/fonts/lmmath.woff2  fuente Latin Modern Math para las fórmulas
 assets/js/app.js        vistas, tema oscuro, progreso, índice, capítulos repasados
 assets/js/search.js     buscador (Ctrl+F, Ctrl+K o /)
+assets/js/practica.js   ejercicios aleatorios para resolver a mano
+assets/js/notas.js      calculadora de nota final según el sílabo
 assets/fig/*.svg        figuras
 ```
 
