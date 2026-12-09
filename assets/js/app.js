@@ -18,7 +18,7 @@
   function menu(open){ side.classList.toggle('open',open); scrim.hidden=!open; mb.setAttribute('aria-expanded',open); }
   mb.addEventListener('click',function(){menu(!side.classList.contains('open'))});
   scrim.addEventListener('click',function(){menu(false)});
-  side.addEventListener('click',function(e){ if(e.target.closest('a') && window.innerWidth<1100) menu(false); });
+  side.addEventListener('click',function(e){ if(e.target.closest('a') && window.innerWidth<1000) menu(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') menu(false); });
   // un capítulo a la vez: el hash decide qué capítulo se ve
   var caps=[].slice.call(document.querySelectorAll('main > section.level1')).filter(function(s){return s.querySelector('h1 .header-section-number')});
@@ -45,7 +45,7 @@
     var h=document.documentElement; h.style.scrollBehavior='auto';
     if(el && el!==cap) el.scrollIntoView(); else window.scrollTo(0,0);
     h.style.scrollBehavior='';
-    if(window.innerWidth<1100) menu(false);
+    if(window.innerWidth<1000) menu(false);
   }
   window.addEventListener('hashchange',ruta);
   // progreso de lectura
@@ -82,5 +82,7 @@
   });
   refresh();
   ruta();
+  // las figuras cargan después y empujan el contenido: volver a ubicar el destino
+  window.addEventListener('load',function(){ var el=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if(el && !el.matches('section.cap')) el.scrollIntoView(); else if(el) window.scrollTo(0,0); });
   window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
 })();

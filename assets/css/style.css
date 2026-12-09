@@ -1,29 +1,45 @@
 @font-face{font-family:"LMMathEmb";src:url(../fonts/lmmath.woff2) format("woff2");}
 :root{
-  --papel:#F4F6F9; --hoja:#FFFFFF; --tinta:#1A2238; --tinta2:#4A5470; --linea:#DCE1EA; --cuadro:#E6EBF3;
-  --cobalto:#2B59C3; --cobalto-bg:#EEF3FD;
-  --verde:#1C7C54; --verde-bg:#EDF7F1;
-  --ciruela:#86368E; --ciruela-bg:#F8F0F9;
-  --ambar:#9A6200; --ambar-bg:#FFF7E6;
-  --pizarra:#55607A; --pizarra-bg:#F1F3F7;
-  --cielo:#2C7DA0; --cielo-bg:#EEF6FA;
+  /* Claro: papel cálido apenas apagado para reducir el brillo; texto casi negro (15:1), nunca negro puro. */
+  --papel:#F3F1EC; --hoja:#FDFCF9; --tinta:#1E2433; --tinta2:#4B5266; --linea:#E0DDD5; --cuadro:#EAE7E0;
+  --cobalto:#2852B5; --cobalto-bg:#EDF1FA;
+  --verde:#1B7049; --verde-bg:#ECF5EF;
+  --ciruela:#7E3485; --ciruela-bg:#F7EFF8;
+  --ambar:#8A5700; --ambar-bg:#FCF4E2;
+  --pizarra:#515A70; --pizarra-bg:#EFF0F3;
+  --cielo:#1D6A8A; --cielo-bg:#EBF4F7;
   --serif:"Charter","Bitstream Charter","Sitka Text","Iowan Old Style","Cambria",Georgia,serif;
   --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  --side:290px; --top:56px; --measure:46rem;
+  --ancha:Verdana,"Segoe UI",Tahoma,system-ui,sans-serif;
+  --side:290px; --top:56px; --measure:41rem; --fs-base:18px; --escala:1;
+  color-scheme:light;
 }
 :root[data-theme="dark"]{
-  --papel:#151B27; --hoja:#1C2333; --tinta:#E4E8F1; --tinta2:#A7B0C4; --linea:#2E3850; --cuadro:#222B3D;
-  --cobalto:#7FA2F5; --cobalto-bg:#1F2A45;
-  --verde:#5CC49A; --verde-bg:#18302A;
-  --ciruela:#D08AD8; --ciruela-bg:#2D2036;
-  --ambar:#E8B04B; --ambar-bg:#33291A;
-  --pizarra:#AEB8CC; --pizarra-bg:#242C3D;
-  --cielo:#6BB8DA; --cielo-bg:#1B2C38;
+  /* Oscuro: gris azulado neutro (no negro puro) y texto gris claro (12:1) para evitar el halo; acentos desaturados. */
+  --papel:#14181F; --hoja:#1B2029; --tinta:#D4D9E3; --tinta2:#A0A8B8; --linea:#2C3340; --cuadro:#222833;
+  --cobalto:#8FAAF0; --cobalto-bg:#1F2737;
+  --verde:#6CC09C; --verde-bg:#18292A;
+  --ciruela:#CF96D6; --ciruela-bg:#272231;
+  --ambar:#DDB062; --ambar-bg:#2C2619;
+  --pizarra:#AAB3C4; --pizarra-bg:#222833;
+  --cielo:#76B9D6; --cielo-bg:#1A2933;
+  color-scheme:dark;
 }
+@media (prefers-contrast:more){
+  :root{--tinta:#000;--tinta2:#2A2F3A;--linea:#9A9A9A}
+  :root[data-theme="dark"]{--tinta:#FFF;--tinta2:#D0D5DF;--linea:#5A6375}
+}
+/* Preferencias de lectura (botón Aa) */
+:root[data-tam="s"]{--escala:.9} :root[data-tam="l"]{--escala:1.12} :root[data-tam="xl"]{--escala:1.25}
+:root[data-letra="sans"] body{font-family:var(--sans)}
+:root[data-letra="ancha"] body{font-family:var(--ancha);letter-spacing:.005em}
+:root[data-letra="ancha"]{--measure:44rem}
+:root[data-theme="dark"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px);-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:18px;line-height:1.68}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-size:calc(var(--fs-base)*var(--escala));line-height:1.68;text-rendering:optimizeLegibility;font-kerning:normal}
+p,li{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
 ::selection{background:var(--cobalto-bg)}
 a{color:var(--cobalto)}
 :focus-visible{outline:3px solid var(--cobalto);outline-offset:2px;border-radius:4px}
@@ -163,14 +179,14 @@ body[data-view="practica"] main section > :not(h1,h2,h3,h4,section,.box.ejemplo,
 body[data-view="teoria"] .overview,body[data-view="practica"] .overview{display:block}
 
 /* ---------- responsive ---------- */
-@media (max-width:1100px){
+@media (max-width:999px){
   .menubtn{display:inline-flex}
   .side{transform:translateX(-100%);transition:transform .2s;box-shadow:none;width:min(86vw,320px)}
   .side.open{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   main{margin-left:0}
 }
 @media (max-width:720px){
-  body{font-size:16.5px}
+  :root{--fs-base:16.5px}
   main{padding:calc(var(--top) + 1rem) 1rem 3rem}
   .hero{margin:-1rem -1rem 0;padding:2.5rem 1rem 2rem}
   .topbar{gap:.4rem;padding:0 .6rem}
@@ -341,3 +357,48 @@ body.solo main{margin-left:0}
   main > section.cap,body.en-capitulo .hero,body.en-capitulo .overview{display:block!important}
   .chaptools,.pager,.mainnav,.tabbar{display:none!important}
 }
+
+/* ---------- tablet ---------- */
+/* Horizontal (1000 a 1279 px): índice fijo más angosto para que el texto conserve su ancho. */
+@media (min-width:1000px) and (max-width:1279px){
+  :root{--side:250px}
+  main{padding-left:1.5rem;padding-right:1.5rem}
+  .hero{margin-left:-1.5rem;margin-right:-1.5rem}
+}
+/* Vertical (721 a 999 px): índice como cajón, letra algo menor y márgenes intermedios. */
+@media (min-width:721px) and (max-width:999px){
+  :root{--fs-base:17.5px}
+  main{padding:calc(var(--top) + 1.25rem) 1.75rem 3.5rem}
+  .hero{margin:-1.25rem -1.75rem 0;padding:3rem 1.75rem 2.25rem}
+  .chapgrid{grid-template-columns:repeat(2,1fr)}
+  .toolgrid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- pantallas táctiles: objetivos de 44 px (WCAG 2.5.5) ---------- */
+@media (pointer:coarse){
+  .iconbtn,.textbtn,.searchbtn,.mainnav a{height:44px;min-width:44px}
+  .viewswitch button{min-height:40px}
+  #TOC a{padding-top:.55rem;padding-bottom:.55rem}
+  details > summary{min-height:40px}
+  .ejbtn{min-height:44px;padding-left:1.1rem;padding-right:1.1rem}
+  .tabbar a{min-height:48px;justify-content:center}
+  .backlink{min-height:44px}
+}
+
+/* ---------- panel de lectura (Aa) ---------- */
+.lectura{position:fixed;inset:auto;top:calc(var(--top) + 8px);right:12px;margin:0;width:min(330px,calc(100vw - 24px));
+  padding:1rem 1.1rem 1.1rem;border:1px solid var(--linea);border-radius:14px;background:var(--hoja);color:var(--tinta);
+  box-shadow:0 12px 40px rgba(0,0,0,.18);font-family:var(--sans);font-size:14px}
+.lectura::backdrop{background:transparent}
+.lectura h2{font-size:15px;margin:0 0 .7rem}
+.lectura fieldset{border:0;padding:0;margin:0 0 .9rem}
+.lectura legend{font-weight:600;color:var(--tinta2);font-size:13px;padding:0;margin-bottom:.35rem}
+.seg{display:flex;border:1px solid var(--linea);border-radius:9px;padding:2px;background:var(--papel)}
+.seg button{flex:1;font:inherit;border:0;background:transparent;color:var(--tinta2);padding:.45rem .3rem;border-radius:7px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--hoja);color:var(--tinta);font-weight:650;box-shadow:0 0 0 1px var(--linea)}
+.seg .f-serif{font-family:var(--serif)} .seg .f-sans{font-family:var(--sans)} .seg .f-ancha{font-family:var(--ancha)}
+.lectura .nota20{margin:.2rem 0 0;color:var(--tinta2);font-size:12.5px;line-height:1.45}
+.lectura .reset{font:inherit;font-size:13px;background:none;border:0;color:var(--cobalto);cursor:pointer;padding:.3rem 0;text-decoration:underline}
+.aabtn{font-family:var(--serif);font-size:17px;font-weight:600}
+@media (max-width:720px){ #aabtn{margin-left:auto} #themebtn{margin-left:0} }
+@media (pointer:coarse){ .seg button{min-height:44px} }
