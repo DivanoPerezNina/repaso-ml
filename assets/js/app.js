@@ -82,6 +82,15 @@
   });
   refresh();
   ruta();
+  // fórmulas más anchas que su párrafo: scroll horizontal propio en vez de ensanchar toda la página
+  function anchas(){
+    document.querySelectorAll('section.cap.actual math').forEach(function(m){
+      m.classList.remove('mancha');
+      var p=m.parentElement; if(m.getBoundingClientRect().width>p.clientWidth+1) m.classList.add('mancha');
+    });
+  }
+  window.addEventListener('hashchange',anchas); window.addEventListener('load',anchas);
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(anchas,200); });
   // las figuras cargan después y empujan el contenido: volver a ubicar el destino
   window.addEventListener('load',function(){ var el=location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if(el && !el.matches('section.cap')) el.scrollIntoView(); else if(el) window.scrollTo(0,0); });
   window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});

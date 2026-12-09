@@ -402,3 +402,24 @@ body.solo main{margin-left:0}
 .aabtn{font-family:var(--serif);font-size:17px;font-weight:600}
 @media (max-width:720px){ #aabtn{margin-left:auto} #themebtn{margin-left:0} }
 @media (pointer:coarse){ .seg button{min-height:44px} }
+
+/* ---------- pomodoro ---------- */
+.pomobtn{gap:.35rem}
+.pomobtn.activo{width:auto;padding:0 .6rem;font-family:var(--sans);font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--pc);border-color:color-mix(in srgb,var(--pc) 45%,var(--linea))}
+.pomobtn,.pomo{--pc:var(--ciruela)}
+.pomobtn[data-modo="corto"],.pomo[data-modo="corto"]{--pc:var(--verde)}
+.pomobtn[data-modo="largo"],.pomo[data-modo="largo"]{--pc:var(--cielo)}
+.pomo .seg button{font-size:12.5px}
+.pomotime{font-family:var(--sans);font-size:3.2rem;font-weight:650;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--pc);margin:.8rem 0 .4rem;line-height:1}
+.pomobar{height:6px;border-radius:6px;background:var(--cuadro);overflow:hidden;margin-bottom:.9rem}
+.pomobar > div{height:100%;background:var(--pc);transition:width .9s linear}
+.pomobtns{display:flex;gap:.4rem}
+.pomobtns button{flex:1;font:inherit;font-size:13.5px;font-weight:600;min-height:38px;border-radius:9px;border:1px solid var(--linea);background:var(--hoja);color:var(--tinta);cursor:pointer}
+.pomobtns button:hover{background:var(--cuadro)}
+.pomobtns .pomoplay{flex:1.4;background:var(--pc);border-color:var(--pc);color:var(--hoja)}
+.pomobtns .pomoplay:hover{background:var(--pc);filter:brightness(1.08)}
+.pomo .nota20{margin-top:.8rem}
+@media (pointer:coarse){ .pomobtns button{min-height:44px} }
+@media (max-width:720px){ #pomobtn{margin-left:auto} #aabtn{margin-left:0} }
+@media (prefers-reduced-motion:reduce){ .pomobar > div{transition:none} }
+math.mancha{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
