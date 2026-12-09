@@ -9,6 +9,15 @@
   root.dataset.tam = get('tam') || 'm';
   root.dataset.letra = get('letra') || 'serif';
 
+
+  // Avance: lista de secciones revisadas en localStorage (por navegador; se puede exportar e importar).
+  var prog={
+    lista:function(){ try{ return JSON.parse(localStorage.getItem('mlrep-prog'))||[]; }catch(e){ return []; } },
+    guardar:function(l){ set('prog',JSON.stringify(l)); window.dispatchEvent(new Event('mlrep-prog')); },
+    total:function(){ return +get('prog-total')||0; },
+    pct:function(){ var t=prog.total(); return t ? Math.round(100*Math.min(prog.lista().length,t)/t) : null; }
+  };
+  window.mlrepProg=prog;
   document.addEventListener('DOMContentLoaded',function(){
     var tb=document.getElementById('themebtn');
     tb.addEventListener('click',function(){
@@ -37,5 +46,15 @@
     });
     if(!p.showPopover){ btn.addEventListener('click',function(){ p.hidden=!p.hidden; }); p.hidden=true; } // navegadores sin popover
     pintar();
+    // insignia de avance en el enlace "Repaso" del menú (todas las páginas)
+    function insignia(){
+      var v=prog.pct();
+      document.querySelectorAll('.mainnav a[href="index.html"], .tabbar a[href="index.html"]').forEach(function(a){
+        var b=a.querySelector('.navpct'); if(!b){ b=document.createElement('span'); b.className='navpct'; a.appendChild(b); }
+        b.hidden = v===null; b.textContent = v+'%'; b.title='Avance total del repaso';
+      });
+    }
+    insignia(); window.addEventListener('mlrep-prog',insignia);
+    window.addEventListener('storage',function(e){ if(e.key==='mlrep-prog'||e.key==='mlrep-prog-total') insignia(); });
   });
 })();
