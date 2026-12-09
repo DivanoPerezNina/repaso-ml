@@ -1,0 +1,34 @@
+# Repaso ML, examen final
+
+Material de repaso teórico para el examen final de Aprendizaje de Máquina (PUCP): clustering, regresión lineal, regresión logística, redes neuronales, CNN y evaluación del modelo.
+
+Es un sitio estático, sin framework ni paso de build. Funciona offline.
+
+## Estructura
+
+```
+index.html              marcado y contenido (fórmulas en MathML)
+assets/css/style.css    todos los estilos
+assets/fonts/lmmath.woff2  fuente Latin Modern Math para las fórmulas
+assets/js/app.js        vistas, tema oscuro, progreso, índice, capítulos repasados
+assets/js/search.js     buscador (Ctrl+F, Ctrl+K o /)
+assets/fig/*.svg        figuras
+```
+
+## Ver en local
+
+Hace falta un servidor, porque abrir `index.html` con doble clic puede bloquear la fuente:
+
+```
+npx serve .
+```
+
+o, con la CLI de Vercel:
+
+```
+vercel dev
+```
+
+## Despliegue
+
+Cada push a `main` se publica en producción en Vercel. Las otras ramas generan una URL de preview.
