@@ -11,16 +11,16 @@
 <header class="topbar">
 <button class="iconbtn menubtn" id="menubtn" aria-controls="side" aria-expanded="false" title="Abrir índice">
 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Índice</span></button>
-<a class="brand" href="#inicio">Repaso ML</a>
+<a class="brand" href="index.html#inicio">Repaso ML</a>
+<nav class="mainnav" aria-label="Secciones del sitio">
+<a href="index.html" aria-current="page" title="Teoría por capítulos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Repaso</span></a>
+<a href="ejercicios.html" title="Ejercicios a mano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Ejercicios</span></a>
+<a href="calculadora.html" title="Calculadora de notas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Notas</span></a>
+<a href="laboratorios.html" title="Laboratorios"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Labs</span></a>
+</nav>
 <button class="searchbtn" id="searchbtn" aria-haspopup="dialog" aria-controls="searchdlg" title="Buscar (Ctrl + F)">
 <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 <span class="sblabel">Buscar en el repaso</span><kbd class="sbkbd">Ctrl F</kbd></button>
-<div class="viewswitch" role="radiogroup" aria-label="Qué mostrar">
-<button role="radio" aria-checked="true" data-view="todo">Todo</button>
-<button role="radio" aria-checked="false" data-view="teoria" title="Solo definiciones y propiedades">Teoría</button>
-<button role="radio" aria-checked="false" data-view="practica" title="Solo ejemplos y ejercicios">Práctica</button>
-</div>
-<button class="textbtn" id="toggleresp" aria-pressed="false">Mostrar respuestas</button>
 <button class="iconbtn" id="themebtn" title="Cambiar tema claro u oscuro" aria-label="Cambiar tema claro u oscuro">
 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
 <div class="progress" aria-hidden="true"><div id="progressbar"></div></div>
@@ -173,9 +173,6 @@ class="toc-section-number">6.7</span> Sesgo y varianza</a></li>
 id="toc-protocolos-de-validación"><span
 class="toc-section-number">6.8</span> Protocolos de validación</a></li>
 </ul></li>
-<li><a href="#practica-a-mano" id="toc-practica-a-mano">Práctica a mano</a></li>
-<li><a href="#calculadora-de-notas" id="toc-calculadora-de-notas">Calculadora de notas</a></li>
-<li><a href="#notebooks-de-laboratorio" id="toc-notebooks-de-laboratorio">Notebooks de laboratorio</a></li>
 </ul>
 </nav>
 </aside>
@@ -245,6 +242,10 @@ neuronales convolucionales</span>
 </div>
 </section>
 
+<section class="overview" aria-labelledby="tools-title">
+<h2 id="tools-title" class="ovtitle">Herramientas</h2>
+<div class="toolgrid"><a class="toolcard" href="ejercicios.html"><span class="tooltitle">Ejercicios a mano</span><span class="tooldesc">8 tipos de ejercicio con números nuevos y solución paso a paso.</span><span class="toolgo" aria-hidden="true">Abrir →</span></a><a class="toolcard" href="calculadora.html"><span class="tooltitle">Calculadora de notas</span><span class="tooldesc">Tu nota final según el sílabo y cuánto necesitas en lo que falta.</span><span class="toolgo" aria-hidden="true">Abrir →</span></a><a class="toolcard" href="laboratorios.html"><span class="tooltitle">Laboratorios</span><span class="tooldesc">Notebooks resueltos de los labs 5, 6 y 7 para descargar.</span><span class="toolgo" aria-hidden="true">Abrir →</span></a></div>
+</section>
 <section id="cómo-usar-este-material" class="level1 unnumbered">
 <h1 class="unnumbered">Cómo usar este material</h1>
 <p>Cada capítulo corresponde a una unidad del curso y puede leerse de
@@ -267,6 +268,17 @@ trata la evaluación de modelos. Lo marcado como <em>complemento</em> no
 aparece de forma explícita en las diapositivas, pero ayuda a
 entenderlas.</p>
 </section>
+<div class="chaptools" id="chaptools">
+<a class="backlink" href="#inicio"><span aria-hidden="true">←</span> Capítulos</a>
+<div class="chaptoolsr">
+<div class="viewswitch" role="radiogroup" aria-label="Qué mostrar">
+<button role="radio" aria-checked="true" data-view="todo">Todo</button>
+<button role="radio" aria-checked="false" data-view="teoria" title="Solo definiciones y propiedades">Teoría</button>
+<button role="radio" aria-checked="false" data-view="practica" title="Solo ejemplos y ejercicios">Práctica</button>
+</div>
+<button class="textbtn" id="toggleresp" aria-pressed="false">Mostrar respuestas</button>
+</div>
+</div>
 <section id="aprendizaje-no-supervisado-y-clustering" class="level1"
 data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span>
@@ -5427,47 +5439,16 @@ datos, más regularización o un modelo más simple.</p></details></li>
 </section>
 </section>
 
-<section id="practica-a-mano" class="level1 unnumbered">
-<h1 class="unnumbered">Práctica a mano</h1>
-<p class="intro">Ejercicios del mismo tipo que los de clase, con números nuevos cada vez. Resuélvelos en papel y luego abre la solución para comparar paso a paso. El botón <em>Otro ejercicio</em> genera uno distinto.</p>
-<div class="box ejercicios" data-ej="kmeans"><div class="boxtitle">K-means paso a paso</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="jerarquico"><div class="boxtitle">Clustering jerárquico y dendrograma</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="dbscan"><div class="boxtitle">DBSCAN: núcleo, borde y ruido</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="reglin"><div class="boxtitle">Regresión lineal: mínimos cuadrados y gradiente</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="logistica"><div class="boxtitle">Regresión logística: costo y gradiente</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="red"><div class="boxtitle">Red neuronal: forward y backpropagation</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="cnn"><div class="boxtitle">CNN: convolución, pooling y dimensiones</div><div class="boxbody"></div></div>
-<div class="box ejercicios" data-ej="evaluacion"><div class="boxtitle">Matriz de confusión y AUC</div><div class="boxbody"></div></div>
-</section>
-<section id="calculadora-de-notas" class="level1 unnumbered">
-<h1 class="unnumbered">Calculadora de notas</h1>
-<div class="box algoritmo calc"><div class="boxtitle">Nota final según el sílabo</div><div class="boxbody">
-<p>Nota final = (2 Pb + 3 Ta1 + 2 Ex1 + 2 Ex2) / 9. Pb es el promedio de 5 prácticas: de Lab 1 a Lab 4 se elimina la más baja, y de Lab 5 a Lab 7 también. Deja vacío lo que aún no tienes y te digo cuánto necesitas.</p>
-<form id="calcnotas" autocomplete="off">
-<fieldset><legend>Prácticas (Pb)</legend><div class="calcgrid labs"><label>Lab 1<input name="l1" inputmode="decimal" autocomplete="off"></label><label>Lab 2<input name="l2" inputmode="decimal" autocomplete="off"></label><label>Lab 3<input name="l3" inputmode="decimal" autocomplete="off"></label><label>Lab 4<input name="l4" inputmode="decimal" autocomplete="off"></label><label>Lab 5<input name="l5" inputmode="decimal" autocomplete="off"></label><label>Lab 6<input name="l6" inputmode="decimal" autocomplete="off"></label><label>Lab 7<input name="l7" inputmode="decimal" autocomplete="off"></label></div></fieldset>
-<fieldset><legend>Tarea y exámenes</legend><div class="calcgrid"><label>Ta1<input name="ta1" inputmode="decimal"></label><label>Ex1<input name="ex1" inputmode="decimal"></label><label>Ex2<input name="ex2" inputmode="decimal"></label><label>Nota objetivo<input name="obj" inputmode="decimal" value="11"></label></div></fieldset>
-<button type="button" class="ejbtn" id="calcreset">Borrar notas</button>
-</form>
-<div id="calcout" class="calcout" aria-live="polite"></div>
-<p class="calcnota">Las notas se guardan solo en este navegador. El sílabo no define redondeo, así que se muestran con dos decimales.</p>
-</div></div>
-</section>
-<section id="notebooks-de-laboratorio" class="level1 unnumbered">
-<h1 class="unnumbered">Notebooks de laboratorio</h1>
-<div class="box algoritmo descargas"><div class="boxtitle">Laboratorios resueltos</div><div class="boxbody">
-<ul class="nblist">
-<li><span class="nbinfo"><b>Lab 5</b> Clustering (k-means) y regresión lineal <span class="nbsize">260 KB</span></span><a class="ejbtn" href="assets/notebooks/lab5-clustering-regresion.ipynb" download>Descargar .ipynb</a></li>
-<li><span class="nbinfo"><b>Lab 6</b> Regresión logística multiclase y redes neuronales <span class="nbsize">220 KB</span></span><a class="ejbtn" href="assets/notebooks/lab6-logistica-redes.ipynb" download>Descargar .ipynb</a></li>
-<li><span class="nbinfo"><b>Lab 7</b> Redes neuronales y redes convolucionales <span class="nbsize">1.4 MB</span></span><a class="ejbtn" href="assets/notebooks/lab7-redes-cnn.ipynb" download>Descargar .ipynb</a></li>
-</ul>
-<p class="calcnota">Se abren en Jupyter o en Colab. Los archivos de datos (CSV y el zip de flores) no vienen incluidos.</p>
-</div></div>
-</section>
 <footer class="foot"><p>Elaborado a partir de las diapositivas del curso Aprendizaje de Máquina (PUCP, 2026-2). Los números de los ejemplos fueron verificados por computadora.</p><a href="#inicio">Volver al inicio</a></footer>
 </main>
+<nav class="tabbar" aria-label="Secciones del sitio">
+<a href="index.html" aria-current="page" title="Teoría por capítulos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Repaso</span></a>
+<a href="ejercicios.html" title="Ejercicios a mano"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Ejercicios</span></a>
+<a href="calculadora.html" title="Calculadora de notas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Notas</span></a>
+<a href="laboratorios.html" title="Laboratorios"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Labs</span></a>
+</nav>
+<script src="assets/js/tema.js"></script>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/practica.js"></script>
-<script src="assets/js/notas.js"></script>
 <script src="assets/js/search.js"></script>
 </body>
 </html>

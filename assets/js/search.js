@@ -101,6 +101,7 @@
   function go(i){
     var r=results[i]; if(!r) return;
     var el=r.it.el;
+    if(window.abrirCapitulo){ var cap=abrirCapitulo(el); if(cap && location.hash!=='#'+cap.id) history.pushState(null,'','#'+cap.id); }
     if(document.body.dataset.view!=='todo' && el.offsetParent===null){ var b=document.querySelector('.viewswitch button[data-view="todo"]'); if(b) b.click(); }
     var d=el.closest('details'); while(d){ d.open=true; d=d.parentElement.closest('details'); }
     close(false);

@@ -7,10 +7,14 @@ Es un sitio estático, sin framework ni paso de build. Funciona offline.
 ## Estructura
 
 ```
-index.html              marcado y contenido (fórmulas en MathML)
+index.html              repaso teórico por capítulos (fórmulas en MathML)
+ejercicios.html         ejercicios aleatorios para resolver a mano
+calculadora.html        calculadora de nota final
+laboratorios.html       labs para descargar
 assets/css/style.css    todos los estilos
 assets/fonts/lmmath.woff2  fuente Latin Modern Math para las fórmulas
-assets/js/app.js        vistas, tema oscuro, progreso, índice, capítulos repasados
+assets/js/tema.js       tema claro u oscuro (todas las páginas)
+assets/js/app.js        capítulos de a uno, vistas, progreso, índice, capítulos repasados
 assets/js/search.js     buscador (Ctrl+F, Ctrl+K o /)
 assets/js/practica.js   ejercicios aleatorios para resolver a mano
 assets/js/notas.js      calculadora de nota final según el sílabo
